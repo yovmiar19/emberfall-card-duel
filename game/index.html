@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERFALL — Duel of the Ashen Court</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23ff7a1a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1280" height="720"></canvas>
+  <canvas id="fx" width="1280" height="720"></canvas>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+
+  <!-- ======= BATTLE TABLE ======= -->
+  <div id="table" class="hidden">
+    <div id="enemy-hand"></div>
+    <div id="enemy-hero" class="hero"></div>
+    <div id="player-hero" class="hero"></div>
+    <div id="board-enemy" class="board-row"></div>
+    <div id="board-player" class="board-row"></div>
+    <div id="center-line"><span id="turn-banner">YOUR TURN</span></div>
+    <div id="player-hand"></div>
+    <div id="mana-bar"></div>
+    <button id="end-turn" type="button">END<br>TURN</button>
+    <div id="log-panel"><div id="log-title">BATTLE LOG</div><div id="log"></div></div>
+    <div id="deck-info"></div>
+    <div id="hint">HOW TO PLAY<br>Click a glowing card to play it. Click a ready minion, then its target.<br>Keys 1–9 play cards · E ends turn · M mutes</div>
+  </div>
+
+  <!-- ======= TITLE ======= -->
+  <div id="title">
+    <div id="title-cards"></div>
+    <div id="title-core">
+      <div id="title-eyebrow">THE ASHEN COURT AWAITS A CHAMPION</div>
+      <h1 id="logo">EMBER<span>FALL</span></h1>
+      <div id="title-sub">— DUEL OF THE ASHEN COURT —</div>
+      <p id="title-blurb">Command dragons, golems and storm-witches on a floating obsidian table
+        above a sea of lava. Spend mana, break the enemy court, and burn their hero down from <b>30 HP</b>.</p>
+      <button id="play-btn" type="button">▶&nbsp; PLAY THE DUEL</button>
+      <div id="title-chips">
+        <span>20-card decks</span><span>Taunt · Charge · Lifesteal · Aegis</span>
+        <span>Smart AI rival</span><span>Mouse + keyboard</span>
+      </div>
+      <div id="title-heroes">
+        <div class="th-card th-you"><b>YOU</b><i>Seraphine, Ember Warden</i><em>30 HP</em></div>
+        <div class="th-vs">VS</div>
+        <div class="th-card th-foe"><b>RIVAL</b><i>Morvath, Ashen Tyrant</i><em>30 HP</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= END SCREENS ======= -->
+  <div id="end-screen" class="hidden">
+    <div id="end-panel">
+      <div id="end-eyebrow">THE DUEL IS DECIDED</div>
+      <h2 id="end-title">VICTORY</h2>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <button id="again-btn" type="button">↻&nbsp; DUEL AGAIN</button>
+      <button id="menu-btn" type="button">TITLE SCREEN</button>
+    </div>
+  </div>
+
+  <button id="mute-btn" type="button" title="Mute (M)">🔊</button>
+  <div id="floaters"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
